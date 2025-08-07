@@ -1,0 +1,33 @@
+{
+  "name": "bookkeeping-app",
+  "version": "1.0.0",
+  "description": "A comprehensive bookkeeping application built with Express.js and EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "bookkeeping",
+    "accounting",
+    "finance",
+    "express",
+    "ejs",
+    "sqlite"
+  ],
+  "author": "BookKeeper App",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.10",
+    "express": "^4.18.2",
+    "express-ejs-layouts": "^2.5.1",
+    "helmet": "^8.1.0",
+    "method-override": "^3.0.0",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

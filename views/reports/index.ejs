@@ -1,0 +1,111 @@
+
+<div class="page-header">
+    <h1>Reports</h1>
+    <form method="GET" class="year-selector">
+        <select name="year" onchange="this.form.submit()" class="form-control">
+            <% for (let i = new Date().getFullYear(); i >= new Date().getFullYear() - 5; i--) { %>
+                <option value="<%= i %>" <%= year == i ? 'selected' : '' %>><%= i %></option>
+            <% } %>
+        </select>
+    </form>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card income">
+        <div class="stat-icon">📈</div>
+        <div class="stat-content">
+            <div class="stat-value">$<%= yearlyIncome.toFixed(2) %></div>
+            <div class="stat-label">Total Income (<%= year %>)</div>
+        </div>
+    </div>
+
+    <div class="stat-card expense">
+        <div class="stat-icon">📉</div>
+        <div class="stat-content">
+            <div class="stat-value">$<%= yearlyExpense.toFixed(2) %></div>
+            <div class="stat-label">Total Expenses (<%= year %>)</div>
+        </div>
+    </div>
+
+    <div class="stat-card net <%= yearlyNet >= 0 ? 'positive' : 'negative' %>">
+        <div class="stat-icon"><%= yearlyNet >= 0 ? '✅' : '❌' %></div>
+        <div class="stat-content">
+            <div class="stat-value">$<%= yearlyNet.toFixed(2) %></div>
+            <div class="stat-label">Net Income (<%= year %>)</div>
+        </div>
+    </div>
+</div>
+
+<div class="report-grid">
+    <div class="card">
+        <div class="card-header">
+            <h2>Monthly Summary</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Income</th>
+                            <th>Expenses</th>
+                            <th>Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% months.forEach(month => { %>
+                            <tr>
+                                <td><%= month.month %></td>
+                                <td class="amount income">$<%= month.income.toFixed(2) %></td>
+                                <td class="amount expense">$<%= month.expense.toFixed(2) %></td>
+                                <td class="amount <%= month.net >= 0 ? 'income' : 'expense' %>">
+                                    <%= month.net >= 0 ? '+' : '' %>$<%= month.net.toFixed(2) %>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Category Summary</h2>
+        </div>
+        <div class="card-body">
+            <% if (categoryData.length === 0) { %>
+                <div class="empty-state">
+                    <p>No transactions found for <%= year %>.</p>
+                </div>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Transactions</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% categoryData.forEach(category => { %>
+                                <tr>
+                                    <td><%= category.category_name || 'Uncategorized' %></td>
+                                    <td>
+                                        <span class="badge badge-<%= category.type %>">
+                                            <%= category.type ? category.type.charAt(0).toUpperCase() + category.type.slice(1) : 'N/A' %>
+                                        </span>
+                                    </td>
+                                    <td><%= category.transaction_count %></td>
+                                    <td class="amount <%= category.type %>">$<%= category.total.toFixed(2) %></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
